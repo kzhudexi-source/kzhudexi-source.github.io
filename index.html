@@ -49,18 +49,23 @@ h1{font-size:clamp(38px,6.2vw,68px);line-height:1.05;font-weight:700;letter-spac
 .card h3{font-size:18px;line-height:1.35;margin-bottom:8px}
 .card p{font-size:14px;color:var(--muted)}
 .card .more{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);font-weight:600}
+
 .workflow{padding:6vh 0 10vh}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;transition:.25s}
 .step b{display:block;font-size:14px;margin-bottom:4px}
 .step:hover{border-color:var(--accent);transform:translateY(-3px)}
+
 .assets{padding:2vh 0 6vh}
 .asset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .asset{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
 .asset:hover{border-color:rgba(194,84,45,.45);transform:translateY(-4px)}
+.asset.clickable{cursor:pointer;outline:none}
+.asset.clickable:hover{box-shadow:0 14px 34px rgba(0,0,0,.07)}
 .asset h4{font-size:16px;margin-bottom:8px}
 .asset p{font-size:13px;color:var(--muted)}
 .asset .meta{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.asset .more{display:inline-block;margin-top:10px;font-size:12px;color:var(--accent);font-weight:600}
 
 .cert-archive{margin:0 0 8vh}
 .cert-toggle{
@@ -120,6 +125,10 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .modal-gallery figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.5}
 .modal-body p{font-size:14px;color:#444;margin:8px 0}
 .modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
+.paper-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+.paper-gallery figure{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.paper-gallery img{width:100%;display:block;object-fit:contain;background:#faf7f2}
+.paper-gallery figcaption{padding:10px 12px;font-size:12px;color:#555;line-height:1.5}
 
 .cert-viewer-img{width:100%;max-height:68vh;object-fit:contain;display:block;background:#faf7f2;border-radius:10px}
 .cert-viewer-cap{margin-top:12px;font-size:13px;color:#555;text-align:center}
@@ -198,18 +207,21 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 
   <section class="assets" aria-labelledby="assets-title">
     <h2 class="section-title" id="assets-title">创作与研究补充</h2>
-    <p class="section-note">国际奖项、学术研究与摄影实践，支撑视觉审美与叙事底座，证书可现场核验。</p>
+    <p class="section-note">国际奖项、学术研究与摄影实践，支撑视觉审美与叙事底座，证明材料可点击核验。</p>
     <div class="asset-list">
       <article class="asset">
         <div class="meta">国际视觉奖项 · 团队主创成员</div>
         <h4>2025 G-CROSS / 日本大阪 CADA</h4>
         <p>G-CROSS AWARD、日本大阪视觉艺术协会 CADA、中韩创意设计等累计 15 项国际赛事奖项。均为团队合作作品，证书可展开核验。</p>
       </article>
-      <article class="asset">
+
+      <article class="asset clickable" id="paperCard" tabindex="0" role="button" aria-label="查看论文与获奖证明">
         <div class="meta">学术研究 · 国家级期刊</div>
         <h4>《数字时代下的唐卡艺术传承初探》</h4>
         <p>独立撰写，发表于《探索科学》2026年第07期，获全国优秀论文一等奖。关注非遗数字化保护与数字媒介传承路径。</p>
+        <span class="more">查看期刊与证明 →</span>
       </article>
+
       <article class="asset">
         <div class="meta">实拍与人文视角</div>
         <h4>平遥国际摄影展入选</h4>
@@ -246,7 +258,7 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 
 <dialog id="certModal">
   <div class="modal-head">
-    <h3 id="certViewerTitle">获奖证书</h3>
+    <h3 id="certViewerTitle">证书查看</h3>
     <button class="close" id="certModalClose" aria-label="关闭">✕</button>
   </div>
   <div class="modal-body">
@@ -319,9 +331,15 @@ const certList = [
   { src: "cert-10.jpg", caption: "日本大阪 CADA 银奖 ·《动物园》" },
   { src: "cert-11.jpg", caption: "日本大阪 CADA 铜奖 ·《机械废土》" },
   { src: "cert-12.jpg", caption: "日本大阪 CADA 铜奖 ·《物*空》" },
-  { src: "cert-13.jpg", caption: "日本大阪 CADA 铜奖 ·《年》" },
+  { src: "cert-13.jpg", caption: "日本大阪 CADA 获奖作品（作品名待确认）" },
   { src: "cert-14.jpg", caption: "日本大阪 CADA 金奖 ·《时空冲浪》" },
   { src: "cert-15.jpg", caption: "中韩创意设计交流赛 铜奖 ·《时空冲浪 no.2》" }
+];
+
+const paperList = [
+  { src: "tk-cover.jpg", caption: "期刊封面 / 检索页 ·《探索科学》2026年第07期" },
+  { src: "tk-award.jpg", caption: "全国优秀论文一等奖 · 获奖证明" },
+  { src: "tk-page.jpg", caption: "论文目录 / 正文首页 · 独立撰写" }
 ];
 
 function initCovers(){
@@ -446,14 +464,14 @@ function initCerts(){
 
     figure.appendChild(img);
     figure.appendChild(cap);
-    figure.addEventListener("click", ()=>openCertViewer(item));
+    figure.addEventListener("click", ()=>openCertViewer(item, "获奖证书"));
 
     certGrid.appendChild(figure);
   });
 }
 
-function openCertViewer(item){
-  certViewerTitle.textContent = item.caption;
+function openCertViewer(item, titleText){
+  certViewerTitle.textContent = titleText || "证书查看";
   certViewerBody.innerHTML = "";
   const img = document.createElement("img");
   img.className = "cert-viewer-img";
@@ -464,6 +482,32 @@ function openCertViewer(item){
   cap.textContent = item.caption;
   certViewerBody.appendChild(img);
   certViewerBody.appendChild(cap);
+  certModal.showModal();
+}
+
+function openPaperModal(){
+  certViewerTitle.textContent = "《数字时代下的唐卡艺术传承初探》｜论文与获奖证明";
+  certViewerBody.innerHTML = "";
+
+  const gallery = document.createElement("div");
+  gallery.className = "paper-gallery";
+
+  paperList.forEach(item=>{
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.caption;
+    img.loading = "lazy";
+
+    const cap = document.createElement("figcaption");
+    cap.textContent = item.caption;
+
+    figure.appendChild(img);
+    figure.appendChild(cap);
+    gallery.appendChild(figure);
+  });
+
+  certViewerBody.appendChild(gallery);
   certModal.showModal();
 }
 
@@ -478,6 +522,17 @@ if(certToggle){
       certPanel.setAttribute("hidden", "");
       certArrow.textContent = "点击展开 ▾";
       certToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+const paperCard = document.getElementById("paperCard");
+if(paperCard){
+  paperCard.addEventListener("click", openPaperModal);
+  paperCard.addEventListener("keydown", e=>{
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      openPaperModal();
     }
   });
 }
