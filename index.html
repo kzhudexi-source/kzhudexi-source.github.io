@@ -125,6 +125,28 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .modal-gallery figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.5}
 .modal-body p{font-size:14px;color:#444;margin:8px 0}
 .modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
+
+.more-toggle{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 14px;
+  margin:10px 0 4px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#faf7f2;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:left;
+  transition:.25s;
+}
+.more-toggle:hover{border-color:rgba(194,84,45,.55);background:#fff}
+.more-arrow{color:var(--accent);font-size:12px;font-weight:600}
+.more-panel{margin-top:8px;animation:fadeIn .25s ease}
+
 .paper-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
 .paper-gallery figure{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .paper-gallery img{width:100%;display:block;object-fit:contain;background:#faf7f2}
@@ -258,7 +280,7 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 
 <dialog id="certModal">
   <div class="modal-head">
-    <h3 id="certViewerTitle">证书查看</h3>
+    <h3 id="certViewerTitle">证明材料查看</h3>
     <button class="close" id="certModalClose" aria-label="关闭">✕</button>
   </div>
   <div class="modal-body">
@@ -275,6 +297,12 @@ const projects = {
       { src: "bx-frame.jpg", caption: "成片关键帧 · 实拍与AI融合画面" },
       { src: "bx-story.jpg", caption: "分镜脚本 · 镜头设计与节奏控制" },
       { src: "bx-work.jpg", caption: "制作过程 · 生成/一致性/后期证据" }
+    ],
+    moreImages: [
+      { src: "bx-frame-01.jpg", caption: "更多成片关键帧 01" },
+      { src: "bx-frame-02.jpg", caption: "更多成片关键帧 02" },
+      { src: "bx-frame-03.jpg", caption: "更多成片关键帧 03" },
+      { src: "bx-frame-04.jpg", caption: "更多成片关键帧 04" }
     ],
     role: "团队红色历史题材项目，本人负责其中片段全过程：脚本/分镜、AI生成、实拍结合、后期精修。",
     flow: "历史背景与需求理解 → 分镜脚本 → 实拍与AI素材生成 → 年代质感/人物一致性控制 → 人工精修与剪辑 → 史实与合规审校",
@@ -303,6 +331,12 @@ const projects = {
       { src: "ny-frame.jpg", caption: "成片关键帧 · 绘本转真人影像" },
       { src: "ny-story.jpg", caption: "分镜脚本 · 镜头设计与节奏控制" },
       { src: "ny-work.jpg", caption: "制作过程 · 生成/一致性/后期证据" }
+    ],
+    moreImages: [
+      { src: "ny-frame-01.jpg", caption: "更多成片关键帧 01" },
+      { src: "ny-frame-02.jpg", caption: "更多成片关键帧 02" },
+      { src: "ny-frame-03.jpg", caption: "更多成片关键帧 03" },
+      { src: "ny-frame-04.jpg", caption: "更多成片关键帧 04" }
     ],
     role: "负责片段全过程：绘本拆解、分镜转译、提示词设计、AI生成、风格统一与后期。",
     flow: "绘本拆解 → 分镜转译 → 真人化提示词设计 → AI生成 → 角色/风格一致性控制 → 后期精修",
@@ -375,6 +409,26 @@ function addTextBlock(labelText, contentText){
   mBody.appendChild(p);
 }
 
+function createGallery(items){
+  const gallery = document.createElement("div");
+  gallery.className = "modal-gallery";
+  items.forEach(item=>{
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.caption;
+    img.loading = "lazy";
+
+    const cap = document.createElement("figcaption");
+    cap.textContent = item.caption;
+
+    figure.appendChild(img);
+    figure.appendChild(cap);
+    gallery.appendChild(figure);
+  });
+  return gallery;
+}
+
 function openProject(id){
   const p = projects[id];
   if(!p) return;
@@ -410,25 +464,42 @@ function openProject(id){
     label.className = "label";
     label.textContent = "分镜 · 过程证据";
     mBody.appendChild(label);
+    mBody.appendChild(createGallery(p.images));
+  }
 
-    const gallery = document.createElement("div");
-    gallery.className = "modal-gallery";
+  if(p.moreImages && p.moreImages.length){
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "more-toggle";
 
-    p.images.forEach(item=>{
-      const figure = document.createElement("figure");
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.caption;
+    const left = document.createElement("span");
+    left.textContent = "更多成片关键帧（" + p.moreImages.length + "张）";
 
-      const cap = document.createElement("figcaption");
-      cap.textContent = item.caption;
+    const right = document.createElement("span");
+    right.className = "more-arrow";
+    right.textContent = "点击展开 ▾";
 
-      figure.appendChild(img);
-      figure.appendChild(cap);
-      gallery.appendChild(figure);
+    toggle.appendChild(left);
+    toggle.appendChild(right);
+
+    const panel = document.createElement("div");
+    panel.className = "more-panel";
+    panel.hidden = true;
+    panel.appendChild(createGallery(p.moreImages));
+
+    toggle.addEventListener("click", ()=>{
+      const isHidden = panel.hasAttribute("hidden");
+      if(isHidden){
+        panel.removeAttribute("hidden");
+        right.textContent = "收起 ▴";
+      } else {
+        panel.setAttribute("hidden", "");
+        right.textContent = "点击展开 ▾";
+      }
     });
 
-    mBody.appendChild(gallery);
+    mBody.appendChild(toggle);
+    mBody.appendChild(panel);
   }
 
   addTextBlock("我的职责", p.role);
@@ -471,7 +542,7 @@ function initCerts(){
 }
 
 function openCertViewer(item, titleText){
-  certViewerTitle.textContent = titleText || "证书查看";
+  certViewerTitle.textContent = titleText || "证明材料查看";
   certViewerBody.innerHTML = "";
   const img = document.createElement("img");
   img.className = "cert-viewer-img";
