@@ -54,13 +54,43 @@ h1{font-size:clamp(38px,6.2vw,68px);line-height:1.05;font-weight:700;letter-spac
 .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;transition:.25s}
 .step b{display:block;font-size:14px;margin-bottom:4px}
 .step:hover{border-color:var(--accent);transform:translateY(-3px)}
-.assets{padding:2vh 0 10vh}
+.assets{padding:2vh 0 6vh}
 .asset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .asset{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
 .asset:hover{border-color:rgba(194,84,45,.45);transform:translateY(-4px)}
 .asset h4{font-size:16px;margin-bottom:8px}
 .asset p{font-size:13px;color:var(--muted)}
 .asset .meta{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px}
+
+.cert-archive{margin:0 0 8vh}
+.cert-toggle{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:rgba(255,255,255,.82);
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
+  text-align:left;
+}
+.cert-toggle:hover{border-color:rgba(194,84,45,.55);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.cert-arrow{font-size:13px;color:var(--accent);font-weight:600;flex:0 0 auto}
+.cert-panel{padding:18px 4px 0;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.cert-note{font-size:13px;color:var(--muted);margin-bottom:14px}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.cert-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:.28s}
+.cert-item:hover{transform:translateY(-4px);border-color:rgba(194,84,45,.5);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.cert-item img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#faf7f2;display:block}
+.cert-item figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.45}
+
 .disclaimer{
   margin:0 0 8vh;
   padding:18px 20px;
@@ -71,6 +101,7 @@ h1{font-size:clamp(38px,6.2vw,68px);line-height:1.05;font-weight:700;letter-spac
   color:#555;
 }
 footer{padding:6vh 0 12vh;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+
 dialog{border:none;border-radius:18px;padding:0;max-width:760px;width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.25);background:#fff}
 dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -89,10 +120,15 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .modal-gallery figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.5}
 .modal-body p{font-size:14px;color:#444;margin:8px 0}
 .modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
+
+.cert-viewer-img{width:100%;max-height:68vh;object-fit:contain;display:block;background:#faf7f2;border-radius:10px}
+.cert-viewer-cap{margin-top:12px;font-size:13px;color:#555;text-align:center}
+
 @media(max-width:640px){
   .wrap{padding:0 18px}
   header{padding:9vh 0 5vh}
   .modal-gallery{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -167,7 +203,7 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
       <article class="asset">
         <div class="meta">国际视觉奖项 · 团队主创成员</div>
         <h4>2025 G-CROSS / 日本大阪 CADA</h4>
-        <p>G-CROSS AWARD 金奖《尧椅 no.2》、铜奖《物·空》；日本大阪视觉艺术协会 CADA 银奖《尧椅》《绮梦逸游》《动物园》，铜奖《WHO AM I》《生命交响的幻象》《机械废土》《物*空》。均为团队合作作品，证书可现场核验。</p>
+        <p>G-CROSS AWARD、日本大阪视觉艺术协会 CADA、中韩创意设计等累计 15 项国际赛事奖项。均为团队合作作品，证书可展开核验。</p>
       </article>
       <article class="asset">
         <div class="meta">学术研究 · 国家级期刊</div>
@@ -179,6 +215,17 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
         <h4>平遥国际摄影展入选</h4>
         <p>《情绪漂流瓶》《经纬线上的跳跃》连续入选第25、26届平遥国际摄影展，面向公众展出，覆盖观展人群超10万人次。</p>
       </article>
+    </div>
+  </section>
+
+  <section class="cert-archive" aria-label="国际奖项证书档案">
+    <button type="button" class="cert-toggle" id="certToggle" aria-expanded="false">
+      <span>国际视觉奖项证书档案（15张）</span>
+      <span class="cert-arrow" id="certArrow">点击展开 ▾</span>
+    </button>
+    <div class="cert-panel" id="certPanel" hidden>
+      <p class="cert-note">01—05：G-CROSS 获奖证书；06—14：日本大阪 CADA 获奖证书；15：中韩创意设计交流赛证书。点击任意证书可放大查看。</p>
+      <div class="cert-grid" id="certGrid"></div>
     </div>
   </section>
 
@@ -195,6 +242,16 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
     <button class="close" id="mClose" aria-label="关闭">✕</button>
   </div>
   <div class="modal-body" id="mBody"></div>
+</dialog>
+
+<dialog id="certModal">
+  <div class="modal-head">
+    <h3 id="certViewerTitle">获奖证书</h3>
+    <button class="close" id="certModalClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="modal-body">
+    <div id="certViewerBody"></div>
+  </div>
 </dialog>
 
 <script>
@@ -229,7 +286,7 @@ const projects = {
   },
   "3": {
     title: "《诺亚方舟》｜绘本改编真人短片",
-        video: "完整成片与分镜已归档，支持面试现场/加密链接展示；公开页展示关键帧、分镜与过程证据。",
+    video: "完整成片与分镜已归档，支持面试现场/加密链接展示；公开页展示关键帧、分镜与过程证据。",
     images: [
       { src: "ny-frame.jpg", caption: "成片关键帧 · 绘本转真人影像" },
       { src: "ny-story.jpg", caption: "分镜脚本 · 镜头设计与节奏控制" },
@@ -248,6 +305,24 @@ const coverConfig = {
   "2": { src: "cover-01.png.jpg", alt: "流云尼玛 小说改编系列短剧封面" },
   "3": { src: "cover-03.png.jpg", alt: "诺亚方舟 绘本改编真人短片封面", fallback: "cover--03.png.jpg" }
 };
+
+const certList = [
+  { src: "cert-01.jpg", caption: "G-CROSS AWARD 金奖 ·《尧椅 no.2》" },
+  { src: "cert-02.jpg", caption: "G-CROSS AWARD 铜奖 ·《物·空》" },
+  { src: "cert-03.jpg", caption: "G-CROSS AWARD 铜奖 ·《时空冲浪 no.2》" },
+  { src: "cert-04.jpg", caption: "G-CROSS AWARD 铜奖 ·《绮梦逸游》" },
+  { src: "cert-05.jpg", caption: "G-CROSS AWARD 铜奖 ·《生命交响的幻象》" },
+  { src: "cert-06.jpg", caption: "日本大阪 CADA 金奖 ·《时空冲浪》" },
+  { src: "cert-07.jpg", caption: "日本大阪 CADA 银奖 ·《尧椅》" },
+  { src: "cert-08.jpg", caption: "日本大阪 CADA 银奖 ·《绮梦逸游》" },
+  { src: "cert-09.jpg", caption: "日本大阪 CADA 银奖 ·《动物园》" },
+  { src: "cert-10.jpg", caption: "日本大阪 CADA 铜奖 ·《WHO AM I》" },
+  { src: "cert-11.jpg", caption: "日本大阪 CADA 铜奖 ·《生命交响的幻象》" },
+  { src: "cert-12.jpg", caption: "日本大阪 CADA 铜奖 ·《机械废土》" },
+  { src: "cert-13.jpg", caption: "日本大阪 CADA 铜奖 ·《物·空》" },
+  { src: "cert-14.jpg", caption: "日本大阪 CADA 铜奖 ·《物*空》" },
+  { src: "cert-15.jpg", caption: "中韩创意设计交流赛 铜奖 ·《时空冲浪 no.2》" }
+];
 
 function initCovers(){
   document.querySelectorAll(".card").forEach(card=>{
@@ -347,7 +422,68 @@ function openProject(id){
   modal.showModal();
 }
 
+const certGrid = document.getElementById("certGrid");
+const certPanel = document.getElementById("certPanel");
+const certToggle = document.getElementById("certToggle");
+const certArrow = document.getElementById("certArrow");
+const certModal = document.getElementById("certModal");
+const certViewerTitle = document.getElementById("certViewerTitle");
+const certViewerBody = document.getElementById("certViewerBody");
+
+function initCerts(){
+  if(!certGrid) return;
+  certList.forEach(item=>{
+    const figure = document.createElement("figure");
+    figure.className = "cert-item";
+
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.caption;
+    img.loading = "lazy";
+
+    const cap = document.createElement("figcaption");
+    cap.textContent = item.caption;
+
+    figure.appendChild(img);
+    figure.appendChild(cap);
+    figure.addEventListener("click", ()=>openCertViewer(item));
+
+    certGrid.appendChild(figure);
+  });
+}
+
+function openCertViewer(item){
+  certViewerTitle.textContent = item.caption;
+  certViewerBody.innerHTML = "";
+  const img = document.createElement("img");
+  img.className = "cert-viewer-img";
+  img.src = item.src;
+  img.alt = item.caption;
+  const cap = document.createElement("div");
+  cap.className = "cert-viewer-cap";
+  cap.textContent = item.caption;
+  certViewerBody.appendChild(img);
+  certViewerBody.appendChild(cap);
+  certModal.showModal();
+}
+
+if(certToggle){
+  certToggle.addEventListener("click", ()=>{
+    const isHidden = certPanel.hasAttribute("hidden");
+    if(isHidden){
+      certPanel.removeAttribute("hidden");
+      certArrow.textContent = "收起 ▴";
+      certToggle.setAttribute("aria-expanded", "true");
+    } else {
+      certPanel.setAttribute("hidden", "");
+      certArrow.textContent = "点击展开 ▾";
+      certToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
 initCovers();
+initCerts();
 
 document.querySelectorAll(".card").forEach(card=>{
   card.addEventListener("click",()=>openProject(card.dataset.id));
@@ -361,6 +497,9 @@ document.querySelectorAll(".card").forEach(card=>{
 
 document.getElementById("mClose").onclick = ()=> modal.close();
 modal.addEventListener("click",e=>{ if(e.target===modal) modal.close(); });
+
+document.getElementById("certModalClose").onclick = ()=> certModal.close();
+certModal.addEventListener("click",e=>{ if(e.target===certModal) certModal.close(); });
 
 addEventListener("scroll",()=>{
   const h = document.documentElement;
