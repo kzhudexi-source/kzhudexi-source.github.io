@@ -92,6 +92,9 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
   header{padding:9vh 0 5vh}
   .modal-gallery{grid-template-columns:1fr 1fr}
 }
+  .video-player{background:#111;border-radius:12px;overflow:hidden;margin-bottom:16px}
+.video-player video{width:100%;max-height:420px;display:block;background:#000}
+.video-tip{margin:0;padding:8px 12px;font-size:12px;color:#ddd;background:#181818}
 </style>
 </head>
 <body>
@@ -201,6 +204,7 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 </dialog>
 
 <script>
+<script>
 const projects = {
   "1": {
     title: "《不忘初心》｜实拍+AI融合短片",
@@ -218,8 +222,12 @@ const projects = {
   },
   "2": {
     title: "《流云尼玛》｜小说改编系列短剧",
-    video: "成片、截图与分镜已归档，支持面试现场核验；公开页展示过程与能力说明。",
-    images: [],
+    videoSrc: "ly-video.mp4",
+    videoNote: "片段预览 · 完整成片与系列分镜支持面试现场核验",
+    images: [
+      { src: "ly-story.jpg", caption: "分镜脚本 · 系列分镜与镜头设计" },
+      { src: "ly-work.jpg", caption: "制作过程 · 人物资产/一致性控制/后期证据" }
+    ],
     role: "独立负责全过程：小说拆解、系列分镜、人物资产设定、AI生成、一致性控制与后期剪辑。",
     flow: "文本拆解 → 系列分镜脚本 → 人物/场景资产设定 → AI生成 → 角色与风格一致性控制 → 剪辑交付",
     control: "通过固定人物资产、场景设定与提示词模板控制系列风格统一；逐镜头人工筛选，降低运镜失控与角色漂移。",
@@ -248,19 +256,26 @@ function openProject(id){
   mTitle.textContent = p.title;
 
   const galleryHTML = (p.images && p.images.length)
-    ? `<div class="label">关键帧 · 分镜 · 过程证据</div>
+    ? `<div class="label">分镜 · 过程证据</div>
        <div class="modal-gallery">
          ${p.images.map(img => `
            <figure>
-             <img src="${img.src}" alt="${img.caption}">
+             < img src="${img.src}" alt="${img.caption}">
              <figcaption>${img.caption}</figcaption>
            </figure>
          `).join("")}
        </div>`
     : "";
 
+  const videoHTML = p.videoSrc
+    ? `<div class="video-player">
+         <video src="${p.videoSrc}" controls playsinline preload="metadata"></video>
+         <p class="video-tip">${p.videoNote || "片段预览"}</p >
+       </div>`
+    : `<div class="video-box">${p.video}</div>`;
+
   mBody.innerHTML = `
-    <div class="video-box">${p.video}</div>
+    ${videoHTML}
     ${galleryHTML}
     <div class="label">我的职责</div><p>${p.role}</p >
     <div class="label">AI工作流</div><p>${p.flow}</p >
@@ -294,6 +309,7 @@ addEventListener("scroll",()=>{
   const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
   document.getElementById("bar").style.width = (p*100)+"%";
 });
+</script>
 </script>
 </body>
 </html>
