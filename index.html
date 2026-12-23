@@ -3,271 +3,504 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>康珠德西｜AI影像作品集</title>
+<title>康珠德西｜AI 影像 · 分镜设计</title>
 <style>
-:root{--ink:#151515;--muted:#6d6a64;--accent:#C2542D;--bg:#f7f4ee;--card:#fff;--line:#e6e1d8}
+:root{
+  --paper:#f4efe6;
+  --paper-2:#ece4d7;
+  --ink:#171512;
+  --ink-2:#3d3831;
+  --muted:#746c61;
+  --accent:#b84a24;
+  --accent-2:#8f3517;
+  --line:rgba(23,21,18,.14);
+  --line-strong:rgba(23,21,18,.28);
+  --card:rgba(255,255,255,.62);
+  --card-solid:#fbf8f2;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:"PingFang SC","Source Han Sans SC","Microsoft YaHei",Inter,system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"PingFang SC","Source Han Sans SC",Inter,sans-serif;
+  font-family:var(--sans);
   color:var(--ink);
   background:
-    radial-gradient(900px 500px at 85% -10%,rgba(194,84,45,.12),transparent 60%),
-    radial-gradient(700px 400px at -10% 30%,rgba(194,84,45,.06),transparent 60%),
-    var(--bg);
-  line-height:1.65;
+    radial-gradient(1000px 560px at 88% -10%,rgba(184,74,36,.14),transparent 62%),
+    radial-gradient(760px 480px at -12% 24%,rgba(184,74,36,.07),transparent 58%),
+    linear-gradient(180deg,#f6f1e9 0%,var(--paper) 46%,#efe8dc 100%);
+  line-height:1.7;
   min-height:100vh;
+  -webkit-font-smoothing:antialiased;
 }
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-header{padding:12vh 0 7vh}
-.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin-bottom:18px}
-h1{font-size:clamp(38px,6.2vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
-.accent{color:var(--accent)}
-.sub{margin-top:22px;font-size:16px;color:var(--muted);max-width:38em}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.tag{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);color:#444}
-.section-title{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
-.section-note{font-size:14px;color:var(--muted);margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding:10px 0 8vh}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+  background-image:
+    linear-gradient(rgba(23,21,18,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,21,18,.025) 1px,transparent 1px);
+  background-size:72px 72px,72px 72px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.18) 55%,transparent 92%);
+}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),#d9824f);z-index:99;transition:width .1s linear}
+.wrap{max-width:1120px;margin:0 auto;padding:0 30px;position:relative;z-index:1}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,239,230,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1120px;margin:0 auto;padding:12px 30px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{font-size:13px;letter-spacing:.18em;font-weight:700;color:var(--ink)}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav a{
+  text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:.08em;
+  transition:.2s;padding-bottom:2px;border-bottom:1px solid transparent;
+}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 首屏 */
+.hero{padding:11vh 0 8vh;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:end}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:600;margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent);display:block}
+h1{
+  font-family:var(--serif);
+  font-size:clamp(44px,7vw,82px);
+  line-height:1.02;
+  font-weight:700;
+  letter-spacing:-.04em;
+}
+h1 .role{
+  display:block;margin-top:10px;
+  font-family:var(--sans);
+  font-size:clamp(22px,3vw,34px);
+  letter-spacing:.02em;
+  font-weight:600;
+  color:var(--accent);
+}
+.sub{margin-top:24px;font-size:15px;color:var(--muted);max-width:38em;line-height:1.85}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.tag{
+  font-size:11px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.5);color:var(--ink-2);letter-spacing:.04em;
+}
+.hero-side{
+  border-left:1px solid var(--line);
+  padding-left:26px;
+  display:grid;gap:18px;
+}
+.meta-row{border-bottom:1px solid var(--line);padding-bottom:12px}
+.meta-row:last-child{border-bottom:none;padding-bottom:0}
+.meta-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:4px}
+.meta-v{font-size:14px;color:var(--ink-2);font-weight:500}
+
+/* 通用区块标题 */
+.section{padding:7vh 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.section-title{
+  font-family:var(--serif);font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.2;
+  display:flex;align-items:baseline;gap:12px;
+}
+.section-title small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:500}
+.section-note{font-size:13px;color:var(--muted);margin-top:8px;max-width:52em}
+
+/* 作品卡 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{
-  background:var(--card);
+  position:relative;
+  background:var(--card-solid);
   border:1px solid var(--line);
   border-radius:18px;
   overflow:hidden;
   cursor:pointer;
-  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .3s ease;
   outline:none;
-  opacity:1;
-  transform:none;
+  display:flex;flex-direction:column;
 }
-.card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 22px 50px rgba(30,20,10,.12);border-color:rgba(194,84,45,.4)}
-.thumb{aspect-ratio:16/9;overflow:hidden;background:#efeae1}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover,.card:focus-visible{
+  transform:translateY(-8px);
+  box-shadow:0 26px 60px rgba(30,18,8,.16);
+  border-color:rgba(184,74,36,.55);
+}
+.card-index{
+  position:absolute;top:14px;left:14px;z-index:2;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:#fff;background:rgba(23,21,18,.62);border:1px solid rgba(255,255,255,.25);
+  padding:4px 8px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.thumb{aspect-ratio:16/10;overflow:hidden;background:#e8dfd1;position:relative}
+.thumb::after{
+  content:"";position:absolute;inset:0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  pointer-events:none;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .card:hover .thumb img{transform:scale(1.06)}
-.card-body{padding:18px 18px 20px}
-.card h3{font-size:18px;line-height:1.35;margin-bottom:8px}
-.card p{font-size:14px;color:var(--muted)}
-.card .more{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);font-weight:600}
-
-.workflow{padding:6vh 0 10vh}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;transition:.25s}
-.step b{display:block;font-size:14px;margin-bottom:4px}
-.step:hover{border-color:var(--accent);transform:translateY(-3px)}
-
-.assets{padding:2vh 0 6vh}
-.asset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.asset{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
-.asset:hover{border-color:rgba(194,84,45,.45);transform:translateY(-4px)}
-.asset.clickable{cursor:pointer;outline:none}
-.asset.clickable:hover{box-shadow:0 14px 34px rgba(0,0,0,.07)}
-.asset h4{font-size:16px;margin-bottom:8px}
-.asset p{font-size:13px;color:var(--muted)}
-.asset .meta{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px}
-.asset .more{display:inline-block;margin-top:10px;font-size:12px;color:var(--accent);font-weight:600}
-
-.cert-archive{margin:0 0 8vh}
-.cert-toggle{
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:16px 18px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:rgba(255,255,255,.82);
-  color:var(--ink);
-  font-size:15px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.25s;
-  text-align:left;
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent);font-weight:600}
+.card h3{font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.card p{font-size:13px;color:var(--muted);line-height:1.65}
+.card .more{
+  margin-top:auto;padding-top:10px;font-size:12px;color:var(--accent);font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;letter-spacing:.04em;
 }
-.cert-toggle:hover{border-color:rgba(194,84,45,.55);box-shadow:0 12px 30px rgba(0,0,0,.06)}
-.cert-arrow{font-size:13px;color:var(--accent);font-weight:600;flex:0 0 auto}
+.card .more::after{content:"→";transition:transform .25s}
+.card:hover .more::after{transform:translateX(4px)}
+
+/* 工作流 */
+.workflow-shell{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:rgba(255,255,255,.46);
+  padding:26px 24px;
+}
+.flow{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  position:relative;
+}
+.flow::before{
+  content:"";position:absolute;left:7%;right:7%;top:24px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-strong) 12%,var(--line-strong) 88%,transparent);
+}
+.step{
+  position:relative;padding:0 12px;text-align:left;
+}
+.step-dot{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;
+  position:relative;z-index:1;margin-bottom:14px;
+  transition:.25s;
+}
+.step:hover .step-dot{border-color:var(--accent);background:#fff;transform:translateY(-3px)}
+.step b{display:block;font-size:14px;margin-bottom:4px;letter-spacing:-.01em}
+.step span{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* 创作与研究 */
+.asset-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.asset-stack{display:grid;gap:16px}
+.asset{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  position:relative;overflow:hidden;
+}
+.asset:hover{transform:translateY(-4px);border-color:rgba(184,74,36,.45);box-shadow:0 16px 36px rgba(30,18,8,.08)}
+.asset.clickable{cursor:pointer;outline:none}
+.asset .meta{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.asset h4{font-size:17px;line-height:1.35;margin-bottom:8px;letter-spacing:-.01em}
+.asset p{font-size:13px;color:var(--muted);line-height:1.7}
+.asset .more{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent);font-weight:700}
+.asset-feature{
+  background:linear-gradient(160deg,rgba(184,74,36,.08),rgba(255,255,255,.58));
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.asset-feature h4{font-family:var(--serif);font-size:22px}
+
+/* 证书档案折叠 */
+.cert-archive{margin-top:22px}
+.cert-toggle{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:18px 20px;border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.72);color:var(--ink);
+  font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:.25s;
+}
+.cert-toggle:hover{border-color:rgba(184,74,36,.55);background:#fff;box-shadow:0 14px 34px rgba(30,18,8,.07)}
+.cert-toggle-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cert-badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  background:rgba(184,74,36,.12);color:var(--accent);
+  padding:3px 8px;border-radius:999px;font-weight:700;
+}
+.cert-arrow{font-size:12px;color:var(--accent);font-weight:700;flex:0 0 auto}
 .cert-panel{padding:18px 4px 0;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.cert-note{font-size:13px;color:var(--muted);margin-bottom:14px}
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.cert-note{font-size:12px;color:var(--muted);margin-bottom:14px}
+.cert-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .cert-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:.28s}
-.cert-item:hover{transform:translateY(-4px);border-color:rgba(194,84,45,.5);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.cert-item:hover{transform:translateY(-4px);border-color:rgba(184,74,36,.5);box-shadow:0 14px 30px rgba(30,18,8,.1)}
 .cert-item img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#faf7f2;display:block}
-.cert-item figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.45}
+.cert-item figcaption{padding:8px 10px;font-size:11px;color:#5c554c;line-height:1.45;min-height:44px}
 
+/* 声明与页脚 */
 .disclaimer{
-  margin:0 0 8vh;
-  padding:18px 20px;
-  background:rgba(255,255,255,.65);
-  border:1px dashed rgba(194,84,45,.45);
-  border-radius:14px;
-  font-size:13px;
-  color:#555;
+  margin:6vh 0 4vh;padding:20px 22px;
+  background:rgba(255,255,255,.55);
+  border:1px dashed rgba(184,74,36,.42);border-radius:16px;
+  font-size:12px;color:#5d564d;line-height:1.8;
 }
-footer{padding:6vh 0 12vh;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.disclaimer strong{color:var(--ink)}
+footer{
+  padding:6vh 0 12vh;font-size:12px;color:var(--muted);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
 
-dialog{border:none;border-radius:18px;padding:0;max-width:760px;width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.25);background:#fff}
-dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.modal-head h3{font-size:18px;padding-right:12px}
-.close{border:none;background:#f1ede5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;flex:0 0 auto}
-.modal-body{padding:20px;max-height:72vh;overflow:auto}
-.video-box{background:#141414;color:#ddd;border-radius:12px;padding:24px 16px;text-align:center;font-size:13px;margin-bottom:18px;line-height:1.7}
-.video-player{background:#111;border-radius:12px;overflow:hidden;margin-bottom:16px}
-.video-player video{width:100%;max-height:420px;display:block;background:#000}
-.video-tip{margin:0;padding:8px 12px;font-size:12px;color:#ddd;background:#181818}
+/* 弹窗 */
+dialog{
+  border:none;border-radius:20px;padding:0;max-width:780px;width:92vw;
+  box-shadow:0 34px 90px rgba(0,0,0,.28);background:var(--card-solid);color:var(--ink);
+}
+dialog::backdrop{background:rgba(20,16,12,.58);backdrop-filter:blur(4px)}
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+  background:rgba(244,239,230,.72);position:sticky;top:0;z-index:2;
+}
+.modal-head h3{font-size:17px;padding-right:12px;line-height:1.35}
+.close{
+  border:1px solid var(--line);background:#fff;width:34px;height:34px;border-radius:50%;
+  cursor:pointer;font-size:15px;flex:0 0 auto;color:var(--ink);transition:.2s;
+}
+.close:hover{border-color:var(--accent);color:var(--accent)}
+.modal-body{padding:22px;max-height:74vh;overflow:auto}
+.video-box{
+  background:#151412;color:#e3ddd3;border-radius:14px;padding:24px 18px;
+  text-align:center;font-size:12px;margin-bottom:18px;line-height:1.8;
+}
+.video-player{background:#111;border-radius:14px;overflow:hidden;margin-bottom:18px;border:1px solid rgba(255,255,255,.08)}
+.video-player video{width:100%;max-height:430px;display:block;background:#000}
+.video-tip{margin:0;padding:9px 12px;font-size:11px;color:#d6cfc4;background:#1a1815}
 .modal-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:12px 0 18px}
-.modal-gallery figure{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s}
-.modal-gallery figure:hover{transform:translateY(-4px);border-color:rgba(194,84,45,.45);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.modal-gallery figure{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s}
+.modal-gallery figure:hover{transform:translateY(-4px);border-color:rgba(184,74,36,.45);box-shadow:0 12px 28px rgba(0,0,0,.08)}
 .modal-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .5s ease}
 .modal-gallery figure:hover img{transform:scale(1.04)}
-.modal-gallery figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.5}
-.modal-body p{font-size:14px;color:#444;margin:8px 0}
-.modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
-
-.more-toggle{
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 14px;
-  margin:10px 0 4px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#faf7f2;
-  color:var(--ink);
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  text-align:left;
-  transition:.25s;
+.modal-gallery figcaption{padding:8px 10px;font-size:11px;color:#5c554c;line-height:1.5}
+.modal-body p{font-size:13.5px;color:#433d36;margin:8px 0;line-height:1.75}
+.modal-body .label{
+  font-family:var(--mono);font-size:10px;color:var(--accent);font-weight:700;
+  letter-spacing:.12em;margin-top:16px;text-transform:uppercase;
 }
-.more-toggle:hover{border-color:rgba(194,84,45,.55);background:#fff}
-.more-arrow{color:var(--accent);font-size:12px;font-weight:600}
+
+/* 更多关键帧折叠 */
+.more-toggle{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;
+  background:#f8f3ea;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;transition:.25s;
+}
+.more-toggle:hover{border-color:rgba(184,74,36,.55);background:#fff}
+.more-arrow{color:var(--accent);font-size:11px;font-weight:700}
 .more-panel{margin-top:8px;animation:fadeIn .25s ease}
 
-.paper-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
-.paper-gallery figure{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+/* 论文弹窗 */
+.paper-gallery{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+.paper-gallery figure{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .paper-gallery img{width:100%;display:block;object-fit:contain;background:#faf7f2}
-.paper-gallery figcaption{padding:10px 12px;font-size:12px;color:#555;line-height:1.5}
+.paper-gallery figcaption{padding:10px 12px;font-size:11.5px;color:#5c554c;line-height:1.5}
 
+/* 证书放大 */
 .cert-viewer-img{width:100%;max-height:68vh;object-fit:contain;display:block;background:#faf7f2;border-radius:10px}
-.cert-viewer-cap{margin-top:12px;font-size:13px;color:#555;text-align:center}
+.cert-viewer-cap{margin-top:12px;font-size:12px;color:#5c554c;text-align:center}
 
+/* 响应式 */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-side{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:20px;grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(3,1fr);gap:22px 0}
+  .flow::before{display:none}
+  .asset-layout{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:640px){
-  .wrap{padding:0 18px}
-  header{padding:9vh 0 5vh}
+  .wrap,.topbar-inner{padding-left:18px;padding-right:18px}
+  .nav{display:none}
+  .hero{padding:8vh 0 6vh}
+  .hero-side{grid-template-columns:1fr;gap:12px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .flow{grid-template-columns:1fr 1fr;gap:20px 0}
+  .section{padding:5vh 0}
+  .modal-body{padding:16px;max-height:76vh}
   .modal-gallery{grid-template-columns:1fr 1fr}
   .cert-grid{grid-template-columns:repeat(2,1fr)}
+  footer{flex-direction:column;gap:8px}
 }
 </style>
 </head>
 <body>
 <div class="progress" id="bar"></div>
 
-<div class="wrap">
-  <header>
-    <div class="eyebrow">PORTFOLIO · 2027 · CHENGDU</div>
-    <h1>康珠德西<br><span class="accent">AI 影像 · 分镜设计</span></h1>
-    <p class="sub">数字媒体艺术 · 2027届 · 现居地：成都。以脚本、分镜与人物资产为核心，把文本稳定转化为可交付的影像。注重流程标准化、画面一致性与人工精修。</p>
-    <div class="tags">
-      <span class="tag">分镜脚本</span>
-      <span class="tag">AI生成</span>
-      <span class="tag">一致性控制</span>
-      <span class="tag">人工精修</span>
-      <span class="tag">合规审校</span>
-      <span class="tag">非遗数字化</span>
-    </div>
-  </header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">康珠德西 <span>· PORTFOLIO</span></div>
+    <nav class="nav">
+      <a href="#works">作品</a>
+      <a href="#workflow">流程</a>
+      <a href="#research">研究</a>
+      <a href="#awards">奖项</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
 
-  <section aria-labelledby="works-title">
-    <h2 class="section-title" id="works-title">精选作品 / Selected Works</h2>
-    <p class="section-note">点击卡片查看项目职责、制作流程、可控性与应用场景。</p>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">PORTFOLIO · 2027 · CHENGDU</div>
+        <h1>
+          康珠德西
+          <span class="role">AI 影像 · 分镜设计</span>
+        </h1>
+        <p class="sub">数字媒体艺术 · 2027届 · 现居地：成都。以脚本、分镜与人物资产为核心，把文本稳定转化为可交付的影像。注重流程标准化、画面一致性与人工精修。</p>
+        <div class="tags">
+          <span class="tag">分镜脚本</span>
+          <span class="tag">AI 生成</span>
+          <span class="tag">一致性控制</span>
+          <span class="tag">人工精修</span>
+          <span class="tag">合规审校</span>
+          <span class="tag">非遗数字化</span>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="meta-row">
+          <div class="meta-k">EDUCATION</div>
+          <div class="meta-v">四川文化艺术学院 · 数字媒体艺术</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-k">FOCUS</div>
+          <div class="meta-v">分镜 / AI 生成 / 一致性与后期</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-k">SELECTED</div>
+          <div class="meta-v">3 个叙事项目 · 15 项国际奖项 · 国家级论文</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="works-title">精选作品 <small>SELECTED WORKS</small></h2>
+        <p class="section-note">点击卡片查看项目职责、制作流程、可控性与应用场景。</p>
+      </div>
+    </div>
     <main class="grid">
       <article class="card" data-id="1" tabindex="0" role="button" aria-label="查看不忘初心项目详情">
+        <span class="card-index">01</span>
         <div class="thumb"></div>
         <div class="card-body">
+          <div class="card-kicker">RED HISTORY · LIVE + AI</div>
           <h3>《不忘初心》｜实拍+AI融合短片</h3>
           <p>红色历史题材片段 · 负责片段全过程 · 实拍与AI生成结合</p>
-          <span class="more">查看项目详情 →</span>
+          <span class="more">查看项目详情</span>
         </div>
       </article>
 
       <article class="card" data-id="2" tabindex="0" role="button" aria-label="查看流云尼玛项目详情">
+        <span class="card-index">02</span>
         <div class="thumb"></div>
         <div class="card-body">
+          <div class="card-kicker">SERIES · ADAPTATION</div>
           <h3>《流云尼玛》｜小说改编系列短剧</h3>
           <p>全流程AI影像制作 · 系列化分镜与人物资产</p>
-          <span class="more">查看项目详情 →</span>
+          <span class="more">查看项目详情</span>
         </div>
       </article>
 
       <article class="card" data-id="3" tabindex="0" role="button" aria-label="查看诺亚方舟项目详情">
+        <span class="card-index">03</span>
         <div class="thumb"></div>
         <div class="card-body">
+          <div class="card-kicker">IP · PICTURE BOOK TO LIVE</div>
           <h3>《诺亚方舟》｜绘本改编真人短片</h3>
           <p>IP视觉转译 · 负责片段全过程 · 风格统一与一致性控制</p>
-          <span class="more">查看项目详情 →</span>
+          <span class="more">查看项目详情</span>
         </div>
       </article>
     </main>
   </section>
 
-  <section class="workflow" aria-labelledby="flow-title">
-    <h2 class="section-title" id="flow-title">制作工作流 / Workflow</h2>
-    <p class="section-note">标准化交付路径：需求理解 → 分镜脚本 → AI生成 → 一致性控制 → 人工精修 → 成片交付。</p>
-    <div class="flow">
-      <div class="step"><b>01 需求理解</b>场景 / 受众 / 边界</div>
-      <div class="step"><b>02 分镜脚本</b>镜头表 / 景别 / 节奏</div>
-      <div class="step"><b>03 AI生成</b>提示词 / 工具选型</div>
-      <div class="step"><b>04 一致性</b>角色 / 风格 / 运镜控制</div>
-      <div class="step"><b>05 人工精修</b>剪辑 / 音效 / 字幕</div>
-      <div class="step"><b>06 合规交付</b>版权 / AI标识 / 审校</div>
+  <section class="section" id="workflow" aria-labelledby="flow-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="flow-title">制作工作流 <small>WORKFLOW</small></h2>
+        <p class="section-note">标准化交付路径：需求理解 → 分镜脚本 → AI生成 → 一致性控制 → 人工精修 → 成片交付。</p>
+      </div>
+    </div>
+    <div class="workflow-shell">
+      <div class="flow">
+        <div class="step"><div class="step-dot">01</div><b>需求理解</b><span>场景 / 受众 / 边界</span></div>
+        <div class="step"><div class="step-dot">02</div><b>分镜脚本</b><span>镜头表 / 景别 / 节奏</span></div>
+        <div class="step"><div class="step-dot">03</div><b>AI生成</b><span>提示词 / 工具选型</span></div>
+        <div class="step"><div class="step-dot">04</div><b>一致性</b><span>角色 / 风格 / 运镜控制</span></div>
+        <div class="step"><div class="step-dot">05</div><b>人工精修</b><span>剪辑 / 音效 / 字幕</span></div>
+        <div class="step"><div class="step-dot">06</div><b>合规交付</b><span>版权 / AI标识 / 审校</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="assets" aria-labelledby="assets-title">
-    <h2 class="section-title" id="assets-title">创作与研究补充</h2>
-    <p class="section-note">国际奖项、学术研究与摄影实践，支撑视觉审美与叙事底座，证明材料可点击核验。</p>
-    <div class="asset-list">
-      <article class="asset">
-        <div class="meta">国际视觉奖项 · 团队主创成员</div>
-        <h4>2025 G-CROSS / 日本大阪 CADA</h4>
-        <p>G-CROSS AWARD、日本大阪视觉艺术协会 CADA、中韩创意设计等累计 15 项国际赛事奖项。均为团队合作作品，证书可展开核验。</p>
-      </article>
+  <section class="section" id="research" aria-labelledby="assets-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="assets-title">创作与研究 <small>RESEARCH & AWARDS</small></h2>
+        <p class="section-note">国际奖项、学术研究与摄影实践，支撑视觉审美与叙事底座，证明材料可点击核验。</p>
+      </div>
+    </div>
+    <div class="asset-layout">
+      <div class="asset-stack">
+        <article class="asset clickable asset-feature" id="paperCard" tabindex="0" role="button" aria-label="查看论文与获奖证明">
+          <div>
+            <div class="meta">ACADEMIC · NATIONAL JOURNAL</div>
+            <h4>《数字时代下的唐卡艺术传承初探》</h4>
+            <p>独立撰写，发表于《探索科学》2026年第07期，获全国优秀论文一等奖。关注非遗数字化保护与数字媒介传承路径。</p>
+          </div>
+          <span class="more">查看期刊与获奖证明 →</span>
+        </article>
 
-      <article class="asset clickable" id="paperCard" tabindex="0" role="button" aria-label="查看论文与获奖证明">
-        <div class="meta">学术研究 · 国家级期刊</div>
-        <h4>《数字时代下的唐卡艺术传承初探》</h4>
-        <p>独立撰写，发表于《探索科学》2026年第07期，获全国优秀论文一等奖。关注非遗数字化保护与数字媒介传承路径。</p>
-        <span class="more">查看期刊与证明 →</span>
-      </article>
+        <article class="asset">
+          <div class="meta">INTERNATIONAL AWARDS · TEAM CORE MEMBER</div>
+          <h4>2025 G-CROSS / 日本大阪 CADA</h4>
+          <p>G-CROSS AWARD、日本大阪视觉艺术协会 CADA、中韩创意设计等累计 15 项国际赛事奖项。均为团队合作作品，证书可展开核验。</p>
+        </article>
+      </div>
 
       <article class="asset">
-        <div class="meta">实拍与人文视角</div>
+        <div class="meta">PHOTOGRAPHY · PINGYAO</div>
         <h4>平遥国际摄影展入选</h4>
         <p>《情绪漂流瓶》《经纬线上的跳跃》连续入选第25、26届平遥国际摄影展，面向公众展出，覆盖观展人群超10万人次。</p>
       </article>
     </div>
-  </section>
 
-  <section class="cert-archive" aria-label="国际奖项证书档案">
-    <button type="button" class="cert-toggle" id="certToggle" aria-expanded="false">
-      <span>国际视觉奖项证书档案（15张）</span>
-      <span class="cert-arrow" id="certArrow">点击展开 ▾</span>
-    </button>
-    <div class="cert-panel" id="certPanel" hidden>
-      <p class="cert-note">01—05：G-CROSS 获奖证书；06—14：日本大阪 CADA 获奖证书；15：中韩创意设计交流赛证书。点击任意证书可放大查看。</p>
-      <div class="cert-grid" id="certGrid"></div>
-    </div>
+    <section class="cert-archive" id="awards" aria-label="国际奖项证书档案">
+      <button type="button" class="cert-toggle" id="certToggle" aria-expanded="false">
+        <span class="cert-toggle-left">
+          <span>国际视觉奖项证书档案</span>
+          <span class="cert-badge">15 CERTIFICATES</span>
+        </span>
+        <span class="cert-arrow" id="certArrow">点击展开 ▾</span>
+      </button>
+      <div class="cert-panel" id="certPanel" hidden>
+        <p class="cert-note">01—05：G-CROSS 获奖证书；06—14：日本大阪 CADA 获奖证书；15：中韩创意设计交流赛证书。点击任意证书可放大查看。</p>
+        <div class="cert-grid" id="certGrid"></div>
+      </div>
+    </section>
   </section>
 
   <div class="disclaimer">
     <strong>版权与AI说明：</strong>本作品集为个人求职能力展示，非商业用途。团队项目成片版权归原项目组/指导老师所有；改编类作品原作版权归原作者/出版方所有，仅展示分镜、关键帧与局部过程。AI生成画面均经人工筛选、精修与审校；完整成片与分镜材料支持面试现场核验。
   </div>
 
-  <footer>3093626110@qq.com · 求职联系请邮件 · 作品集持续更新</footer>
+  <footer id="contact">
+    <span>3093626110@qq.com · 求职联系请邮件</span>
+    <span>康珠德西 · AI 影像与分镜设计 · 作品集持续更新</span>
+  </footer>
 </div>
 
 <dialog id="modal">
