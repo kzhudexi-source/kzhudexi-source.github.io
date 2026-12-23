@@ -77,15 +77,20 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:18px;padding-right:12px}
 .close{border:none;background:#f1ede5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;flex:0 0 auto}
-.modal-body{padding:20px;max-height:70vh;overflow:auto}
-.video-box{background:#141414;color:#ddd;border-radius:12px;padding:26px 16px;text-align:center;font-size:13px;margin-bottom:18px;line-height:1.7}
+.modal-body{padding:20px;max-height:72vh;overflow:auto}
+.video-box{background:#141414;color:#ddd;border-radius:12px;padding:24px 16px;text-align:center;font-size:13px;margin-bottom:18px;line-height:1.7}
+.modal-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:12px 0 18px}
+.modal-gallery figure{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s}
+.modal-gallery figure:hover{transform:translateY(-4px);border-color:rgba(194,84,45,.45);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.modal-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .5s ease}
+.modal-gallery figure:hover img{transform:scale(1.04)}
+.modal-gallery figcaption{padding:8px 10px;font-size:12px;color:#555;line-height:1.5}
 .modal-body p{font-size:14px;color:#444;margin:8px 0}
 .modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
-.modal-body ul{margin:6px 0 6px 18px;font-size:14px;color:#444}
-.modal-body li{margin:4px 0}
 @media(max-width:640px){
   .wrap{padding:0 18px}
   header{padding:9vh 0 5vh}
+  .modal-gallery{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -199,7 +204,12 @@ dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
 const projects = {
   "1": {
     title: "《不忘初心》｜实拍+AI融合短片",
-    video: "完整成片、分镜表与关键帧已归档，支持面试现场/加密链接展示；公开页仅展示项目能力说明。",
+    video: "完整成片、分镜表与关键帧已归档，支持面试现场/加密链接展示；公开页展示关键帧、分镜与过程证据。",
+    images: [
+      { src: "bx-frame.jpg", caption: "成片关键帧 · 实拍与AI融合画面" },
+      { src: "bx-story.jpg", caption: "分镜脚本 · 镜头设计与节奏控制" },
+      { src: "bx-work.jpg", caption: "制作过程 · 生成/一致性/后期证据" }
+    ],
     role: "老师团队红色历史题材项目，本人负责其中片段全过程：脚本/分镜、AI生成、实拍结合、后期精修。",
     flow: "历史背景与需求理解 → 分镜脚本 → 实拍与AI素材生成 → 年代质感/人物一致性控制 → 人工精修与剪辑 → 史实与合规审校",
     control: "重点控制实拍与AI画面的色调、光影、运动衔接；人物形象与历史语境保持严肃准确；避免夸张猎奇与不可控随机性。",
@@ -209,6 +219,7 @@ const projects = {
   "2": {
     title: "《流云尼玛》｜小说改编系列短剧",
     video: "成片、截图与分镜已归档，支持面试现场核验；公开页展示过程与能力说明。",
+    images: [],
     role: "独立负责全过程：小说拆解、系列分镜、人物资产设定、AI生成、一致性控制与后期剪辑。",
     flow: "文本拆解 → 系列分镜脚本 → 人物/场景资产设定 → AI生成 → 角色与风格一致性控制 → 剪辑交付",
     control: "通过固定人物资产、场景设定与提示词模板控制系列风格统一；逐镜头人工筛选，降低运镜失控与角色漂移。",
@@ -218,6 +229,7 @@ const projects = {
   "3": {
     title: "《诺亚方舟》｜绘本改编真人短片",
     video: "成片、截图与分镜已归档，支持面试现场核验；公开页展示过程与能力说明。",
+    images: [],
     role: "负责片段全过程：绘本拆解、分镜转译、提示词设计、AI生成、风格统一与后期。",
     flow: "绘本拆解 → 分镜转译 → 真人化提示词设计 → AI生成 → 角色/风格一致性控制 → 后期精修",
     control: "重点解决绘本平面风格到真人影像的视觉转译，控制角色特征稳定、画面质感统一与镜头运动可控。",
@@ -234,8 +246,22 @@ function openProject(id){
   const p = projects[id];
   if(!p) return;
   mTitle.textContent = p.title;
+
+  const galleryHTML = (p.images && p.images.length)
+    ? `<div class="label">关键帧 · 分镜 · 过程证据</div>
+       <div class="modal-gallery">
+         ${p.images.map(img => `
+           <figure>
+             < img src="${img.src}" alt="${img.caption}">
+             <figcaption>${img.caption}</figcaption>
+           </figure>
+         `).join("")}
+       </div>`
+    : "";
+
   mBody.innerHTML = `
     <div class="video-box">${p.video}</div>
+    ${galleryHTML}
     <div class="label">我的职责</div><p>${p.role}</p >
     <div class="label">AI工作流</div><p>${p.flow}</p >
     <div class="label">人机协同与可控性</div><p>${p.control}</p >
