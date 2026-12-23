@@ -5,50 +5,269 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>康珠德西｜AI影像作品集</title>
 <style>
-  :root{--ink:#111;--accent:#C2542D}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"PingFang SC","Source Han Sans SC",Inter,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
-  header{padding:14vh 0 8vh}
-  h1{font-size:clamp(36px,6vw,64px);line-height:1.1;font-weight:600;letter-spacing:-.02em}
-  .sub{margin-top:24px;font-size:16px;color:#666;max-width:34em}
-  .accent{color:var(--accent)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;padding-bottom:12vh}
-  .card{text-decoration:none;color:inherit}
-  .card img,.card .ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:#f2f2f2}
-  .card h3{margin-top:14px;font-size:18px}
-  .card p{margin-top:6px;font-size:14px;color:#777}
-  footer{padding:6vh 0 12vh;font-size:14px;color:#777;border-top:1px solid #eee}
+:root{--ink:#151515;--muted:#6d6a64;--accent:#C2542D;--bg:#f7f4ee;--card:#fff;--line:#e6e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Source Han Sans SC",Inter,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(194,84,45,.12),transparent 60%),
+    radial-gradient(700px 400px at -10% 30%,rgba(194,84,45,.06),transparent 60%),
+    var(--bg);
+  line-height:1.65;
+  min-height:100vh;
+}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header{padding:12vh 0 7vh}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(38px,6.2vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.accent{color:var(--accent)}
+.sub{margin-top:22px;font-size:16px;color:var(--muted);max-width:38em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);color:#444}
+.section-title{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.section-note{font-size:14px;color:var(--muted);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding:10px 0 8vh}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+  opacity:0;
+  transform:translateY(26px);
+  outline:none;
+}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 22px 50px rgba(30,20,10,.12);border-color:rgba(194,84,45,.4)}
+.thumb{aspect-ratio:16/9;overflow:hidden;background:#efeae1}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.06)}
+.card-body{padding:18px 18px 20px}
+.card h3{font-size:18px;line-height:1.35;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+.card .more{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);font-weight:600}
+.workflow{padding:6vh 0 10vh}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;transition:.25s}
+.step b{display:block;font-size:14px;margin-bottom:4px}
+.step:hover{border-color:var(--accent);transform:translateY(-3px)}
+.assets{padding:2vh 0 10vh}
+.asset-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.asset{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px;transition:.25s}
+.asset:hover{border-color:rgba(194,84,45,.45);transform:translateY(-4px)}
+.asset h4{font-size:16px;margin-bottom:8px}
+.asset p{font-size:13px;color:var(--muted)}
+.asset .meta{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.disclaimer{
+  margin:0 0 8vh;
+  padding:18px 20px;
+  background:rgba(255,255,255,.65);
+  border:1px dashed rgba(194,84,45,.45);
+  border-radius:14px;
+  font-size:13px;
+  color:#555;
+}
+footer{padding:6vh 0 12vh;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+dialog{border:none;border-radius:18px;padding:0;max-width:760px;width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.25);background:#fff}
+dialog::backdrop{background:rgba(20,16,12,.55);backdrop-filter:blur(3px)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:18px;padding-right:12px}
+.close{border:none;background:#f1ede5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;flex:0 0 auto}
+.modal-body{padding:20px;max-height:70vh;overflow:auto}
+.video-box{background:#141414;color:#ddd;border-radius:12px;padding:26px 16px;text-align:center;font-size:13px;margin-bottom:18px;line-height:1.7}
+.modal-body p{font-size:14px;color:#444;margin:8px 0}
+.modal-body .label{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-top:14px}
+.modal-body ul{margin:6px 0 6px 18px;font-size:14px;color:#444}
+.modal-body li{margin:4px 0}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  header{padding:9vh 0 5vh}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="bar"></div>
+
 <div class="wrap">
   <header>
+    <div class="eyebrow">PORTFOLIO · 2027 · CHENGDU</div>
     <h1>康珠德西<br><span class="accent">AI 影像 · 分镜设计</span></h1>
-    <p class="sub">数字媒体艺术 · 2027届 · 成都。用脚本、分镜与人物资产，把文本稳定地变成可交付的影像。</p>
+    <p class="sub">数字媒体艺术 · 2027届 · 成都。用脚本、分镜与人物资产，把文本稳定地变成可交付的影像。重视可控性、人工精修与合规审校。</p >
+    <div class="tags">
+      <span class="tag">分镜脚本</span>
+      <span class="tag">AI生成</span>
+      <span class="tag">一致性控制</span>
+      <span class="tag">人工精修</span>
+      <span class="tag">合规审校</span>
+      <span class="tag">非遗数字化</span>
+    </div>
   </header>
 
-  <main class="grid">
-  <article class="card">
-    <img src="cover-02.png.jpg" alt="不忘初心 实拍加AI融合短片封面">
-    <h3>《不忘初心》｜实拍+AI融合短片</h3>
-    <p>红色历史题材片段 · 负责片段全过程 · 实拍与AI生成结合【工具链/成果待补充】</p >
-  </article>
+  <section aria-labelledby="works-title">
+    <h2 class="section-title" id="works-title">主推项目 · 国企场景适配</h2>
+    <p class="section-note">点击卡片查看职责、AI工作流、可控性与场景迁移价值。</p >
+    <main class="grid">
+      <article class="card" data-id="1" tabindex="0" role="button" aria-label="查看不忘初心项目详情">
+        <div class="thumb">< img src="cover-02.png.jpg" alt="不忘初心 实拍加AI融合短片封面"></div>
+        <div class="card-body">
+          <h3>《不忘初心》｜实拍+AI融合短片</h3>
+          <p>红色历史题材片段 · 负责片段全过程 · 实拍与AI生成结合</p >
+          <span class="more">查看项目详情 →</span>
+        </div>
+      </article>
 
-  <article class="card">
-    <img src="cover-03.png.jpg" alt="诺亚方舟 绘本改编真人短片封面">
-    <h3>《诺亚方舟》｜绘本改编真人短片</h3>
-    <p>IP视觉转译 · 负责片段全过程 · 风格统一与一致性控制【工具链/成果待补充】</p >
-  </article>
+      <article class="card" data-id="2" tabindex="0" role="button" aria-label="查看流云尼玛项目详情">
+        <div class="thumb">< img src="cover-01.png.jpg" alt="流云尼玛 小说改编系列短剧封面"></div>
+        <div class="card-body">
+          <h3>《流云尼玛》｜小说改编系列短剧</h3>
+          <p>全流程AI影像制作 · 系列化分镜与人物资产</p >
+          <span class="more">查看项目详情 →</span>
+        </div>
+      </article>
 
-  <article class="card">
-    <img src="cover-01.png.jpg" alt="流云尼玛 小说改编系列短剧封面">
-    <h3>《流云尼玛》｜小说改编系列短剧</h3>
-    <p>全流程AI影像制作 · 系列化分镜与人物资产【工具链/成果待补充】</p >
-  </article>
-</main>
+      <article class="card" data-id="3" tabindex="0" role="button" aria-label="查看诺亚方舟项目详情">
+        <div class="thumb">< img src="cover-03.png.jpg" alt="诺亚方舟 绘本改编真人短片封面"></div>
+        <div class="card-body">
+          <h3>《诺亚方舟》｜绘本改编真人短片</h3>
+          <p>IP视觉转译 · 负责片段全过程 · 风格统一与一致性控制</p >
+          <span class="more">查看项目详情 →</span>
+        </div>
+      </article>
+    </main>
+  </section>
 
-  <footer>3093626110@qq.com · 18782095114</footer>
+  <section class="workflow" aria-labelledby="flow-title">
+    <h2 class="section-title" id="flow-title">交付工作流 · 可控可审</h2>
+    <p class="section-note">面向国企AI视频岗：需求理解 → 分镜脚本 → AI生成 → 一致性控制 → 人工精修 → 成片交付。</p >
+    <div class="flow">
+      <div class="step"><b>01 需求理解</b>场景 / 受众 / 合规边界</div>
+      <div class="step"><b>02 分镜脚本</b>镜头表 / 景别 / 节奏</div>
+      <div class="step"><b>03 AI生成</b>提示词 / 工具选型</div>
+      <div class="step"><b>04 一致性</b>角色 / 风格 / 运镜控制</div>
+      <div class="step"><b>05 人工精修</b>剪辑 / 音效 / 字幕</div>
+      <div class="step"><b>06 合规交付</b>版权 / AI标识 / 审校</div>
+    </div>
+  </section>
+
+  <section class="assets" aria-labelledby="assets-title">
+    <h2 class="section-title" id="assets-title">补充资产 · 审美与研究底座</h2>
+    <p class="section-note">获奖证书、论文、摄影作品与分镜/成片均已归档，面试现场可核验。</p >
+    <div class="asset-list">
+      <article class="asset">
+        <div class="meta">国际AI视觉奖项</div>
+        <h4>《尧椅 no.2》《时空冲浪》</h4>
+        <p>核心设计者。G-CROSS金奖/铜奖、日本CADA金奖/银奖/铜奖等；作品曾于3个国际艺术展公开展示。原始工程归档待补，证书可现场核验。</p >
+      </article>
+      <article class="asset">
+        <div class="meta">学术研究 · 国家级期刊</div>
+        <h4>《数字时代下的唐卡艺术传承初探》</h4>
+        <p>独立撰写，发表于《探索科学》2026年第07期，获全国优秀论文一等奖。聚焦非遗数字化保护与数字媒介传承路径，可迁移文旅与文化宣传场景。</p >
+      </article>
+      <article class="asset">
+        <div class="meta">实拍与人文视角</div>
+        <h4>平遥国际摄影展入选</h4>
+        <p>《情绪漂流瓶》《经纬线上的跳跃》连续入选第25、26届平遥国际摄影展，面向公众展出，覆盖观展人群超10万人次。</p >
+      </article>
+      <article class="asset">
+        <div class="meta">协作与组织能力</div>
+        <h4>班级学习委员 · 2023.09至今</h4>
+        <p>统筹学风建设与教学事务协调，累计组织12次专业学习分享会，覆盖班级45名学生，具备跨角色协作与交付推进能力。</p >
+      </article>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>版权与AI说明：</strong>本作品集为个人求职能力展示，非商业用途。团队项目成片版权归原项目组/指导老师所有；改编类作品原作版权归原作者/出版方所有，仅展示分镜、关键帧与局部过程。AI生成画面均经人工筛选、精修与审校；公开页不放置未授权完整长片，完整成片与分镜材料支持面试现场核验。
+  </div>
+
+  <footer>3093626110@qq.com · 求职联系请邮件 · 作品集持续更新</footer>
 </div>
+
+<dialog id="modal">
+  <div class="modal-head">
+    <h3 id="mTitle">项目详情</h3>
+    <button class="close" id="mClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="modal-body" id="mBody"></div>
+</dialog>
+
+<script>
+const projects = {
+  "1": {
+    title: "《不忘初心》｜实拍+AI融合短片",
+    video: "完整成片、分镜表与关键帧已归档，支持面试现场/加密链接展示；公开页仅展示项目能力说明。",
+    role: "老师团队红色历史题材项目，本人负责其中片段全过程：脚本/分镜、AI生成、实拍结合、后期精修。",
+    flow: "历史背景与需求理解 → 分镜脚本 → 实拍与AI素材生成 → 年代质感/人物一致性控制 → 人工精修与剪辑 → 史实与合规审校",
+    control: "重点控制实拍与AI画面的色调、光影、运动衔接；人物形象与历史语境保持严肃准确；避免夸张猎奇与不可控随机性。",
+    boundary: "团队实践项目，成片版权归原项目组/指导老师所有；本页仅作个人求职能力展示，不作商业用途。",
+    value: "可迁移至国企党建宣传、红色教育、内部培训视频等场景，强调严肃题材的可控表达与审校流程。"
+  },
+  "2": {
+    title: "《流云尼玛》｜小说改编系列短剧",
+    video: "成片、截图与分镜已归档，支持面试现场核验；公开页展示过程与能力说明。",
+    role: "独立负责全过程：小说拆解、系列分镜、人物资产设定、AI生成、一致性控制与后期剪辑。",
+    flow: "文本拆解 → 系列分镜脚本 → 人物/场景资产设定 → AI生成 → 角色与风格一致性控制 → 剪辑交付",
+    control: "通过固定人物资产、场景设定与提示词模板控制系列风格统一；逐镜头人工筛选，降低运镜失控与角色漂移。",
+    boundary: "课程/非商业改编练习，原作版权归原作者所有；本页仅展示分镜与制作过程，不作商业发行。",
+    value: "可迁移至文旅系列宣传、城市形象片、品牌系列短片；涉及民族文化内容时坚持正向、准确、审慎表达。"
+  },
+  "3": {
+    title: "《诺亚方舟》｜绘本改编真人短片",
+    video: "成片、截图与分镜已归档，支持面试现场核验；公开页展示过程与能力说明。",
+    role: "负责片段全过程：绘本拆解、分镜转译、提示词设计、AI生成、风格统一与后期。",
+    flow: "绘本拆解 → 分镜转译 → 真人化提示词设计 → AI生成 → 角色/风格一致性控制 → 后期精修",
+    control: "重点解决绘本平面风格到真人影像的视觉转译，控制角色特征稳定、画面质感统一与镜头运动可控。",
+    boundary: "课程/非商业改编练习，原作版权归原绘本作者/出版方所有；本页仅用于个人能力展示。",
+    value: "可迁移至公益宣传、安全科普、文旅叙事与IP视觉转译类项目。"
+  }
+};
+
+const modal = document.getElementById("modal");
+const mTitle = document.getElementById("mTitle");
+const mBody = document.getElementById("mBody");
+
+function openProject(id){
+  const p = projects[id];
+  if(!p) return;
+  mTitle.textContent = p.title;
+  mBody.innerHTML = `
+    <div class="video-box">${p.video}</div>
+    <div class="label">我的职责</div><p>${p.role}</p >
+    <div class="label">AI工作流</div><p>${p.flow}</p >
+    <div class="label">人机协同与可控性</div><p>${p.control}</p >
+    <div class="label">版权与展示边界</div><p>${p.boundary}</p >
+    <div class="label">国企场景迁移价值</div><p>${p.value}</p >
+  `;
+  modal.showModal();
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("click",()=>openProject(card.dataset.id));
+  card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openProject(card.dataset.id);}
+  });
+});
+
+document.getElementById("mClose").onclick = ()=> modal.close();
+modal.addEventListener("click",e=>{ if(e.target===modal) modal.close(); });
+
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add("visible"); });
+},{threshold:.12});
+document.querySelectorAll(".card").forEach((el,i)=>{
+  el.style.transitionDelay = (i*90)+"ms";
+  io.observe(el);
+});
+
+addEventListener("scroll",()=>{
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  document.getElementById("bar").style.width = (p*100)+"%";
+});
+</script>
 </body>
 </html>
